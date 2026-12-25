@@ -1,0 +1,5 @@
+tracker
+a.out
+*.exe
+*.dSYM/
+.DS_Store
