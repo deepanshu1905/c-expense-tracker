@@ -39,7 +39,7 @@ int add_expense(ExpenseList *list, const char *date, const char *category, const
     Expense *e = &list->items[list->count];
     e->id = list->next_id++;
     snprintf(e->date, MAX_DATE_LEN, "%s", date);
-    snprintf(e->category, MAX_CATEGORY_LEN, "%s", category);
+    snprintf(e->category, MAX_CATEGORY_LEN, "%s", (category && category[0] != '\0') ? category : "General");
     snprintf(e->note, MAX_NOTE_LEN, "%s", (note && note[0] != '\0') ? note : "-");
     e->amount = amount;
 

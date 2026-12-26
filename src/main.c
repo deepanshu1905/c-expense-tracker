@@ -7,7 +7,14 @@
 static void read_line(const char *prompt, char *buffer, size_t size) {
     printf("%s", prompt);
     if (fgets(buffer, (int)size, stdin)) {
-        buffer[strcspn(buffer, "\n")] = '\0';
+        size_t len = strcspn(buffer, "\n");
+        if (buffer[len] == '\n') {
+            buffer[len] = '\0';
+        } else {
+            // Clear leftover characters (including '\n') from stdin
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF) {}
+        }
     } else {
         buffer[0] = '\0';
     }
