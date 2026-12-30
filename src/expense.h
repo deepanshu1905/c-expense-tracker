@@ -30,6 +30,7 @@ int add_expense(ExpenseList *list, const char *date, const char *category, const
 void list_expenses(const ExpenseList *list);
 int delete_expense(ExpenseList *list, int id);
 void show_summary(const ExpenseList *list);
+void filter_by_month(const ExpenseList *list, const char *year_month);
 
 // File persistence (CSV)
 int load_from_file(ExpenseList *list, const char *filename);
